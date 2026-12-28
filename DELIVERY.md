@@ -1,10 +1,10 @@
-# 交付说明 · 海量优品云仓系统 DSH 入口插件
+﻿# 交付说明 · 海量优品云仓系统 DSH 入口插件
 
 日期：2026-12-28　·　目标 DSH：`0.3.0-rc.5`（desktop profile）
 
 ## 结果
 
-已把「共享仓管理系统」与「商家中心」做成一个 ModelGo 风格的 DSH 插件包 **`dsh-hlup-systems@0.1.0`**，并已安装到当前 DSH：
+已把「共享仓管理系统」与「商家中心」做成一个 ModelGo 风格的 DSH 插件包 **`dsh-hlup-systems@0.1.1`**，并已安装到当前 DSH：
 
 - 左侧栏全局面板新增 **海量优品云仓系统**（英文界面 **HLUP Cloud Warehouse**）入口（`sidebar.panellist`，order 32，active）。
 - 点开是主区域页面（`main` key `hlup-systems`，active）：两张系统卡片，整张卡片与 CTA 都是外链。
@@ -25,12 +25,13 @@
 | 官网可达 | 2026-12-28 探测：sw.hlup.cn 返回 200「共享仓管理系统」；mer.hlup.cn 返回 200「商家中心 · 共享仓」 |
 | 结构 / 可访问性 | mock React 渲染 22 项断言通过：2 个链接 href 正确、target/rel 正确、两个链接各有本地化 aria-label、中英词典 27 键一致且全部被用、无缺失翻译、5 个 SVG 图标 + 1 个品牌 PNG、页头标题为「海量优品云仓系统」 |
 | 样式合规 | 没有 hex 颜色、没有 `url()`；CSS 变量仅 `--dsw-alias-*`、本地 `--dhl-*` 与 `--dsh-frame-top-clearance` |
-| 包 | `pnpm pack` 成功，tarball：`dist/dsh-hlup-systems-0.1.0.tgz`，含 10 个运行时文件（见下） |
+| 包 | `pnpm pack` 成功，tarball：`dist/dsh-hlup-systems-0.1.1.tgz`，含 10 个运行时文件（见下） |
+| npm 发布 | 2026-12-28 已发布 `0.1.0`（随后发 `0.1.1` 更新 README 状态）；registry `dist-tags.latest` = `0.1.1`，tarball HTTP 200，sha1/sha512 与 registry 一致 |
 | 语法 | `node --check client.js` / `index.js` 通过；package.json / locale JSON / icon.png 校验通过 |
 
 **尚未完成 / 未验证**
 
-- **未真正上架公开插件市场**：代码已于 2026-12-28 18:17 推送到公开 GitHub 仓库 `hlupwancheng/dsh-hlup-systems`（commit `ee2cac27...`，topics 已加），但**尚未发布到 npm，也尚未向 awesome-dsh-plugin 提交收录 PR**。收录条目已按 `hlupwancheng` 填好在 `market/hlupwancheng__dsh-hlup-systems.yml`；下一步是用 npm 账号 `npm publish`，并在 awesome-dsh-plugin 提 PR（该清单被 dshmarket 的「发现」与官方 Discover 读取）。
+- **插件市场的「发现」收录 PR 尚未提交**：代码已推到公开 GitHub 仓库 `hlupwancheng/dsh-hlup-systems`（topics 已加），npm `dsh-hlup-systems@0.1.1` 已发布（0.1.0 也已发布，0.1.1 只是把 README 状态更新到 npm 页面）。awesome-dsh-plugin 的收录 PR 因仓库创建未满 1 天，最早 2026-12-29 17:59 后可提；收录条目在 `market/hlupwancheng__dsh-hlup-systems.yml`。
 - **未做真实界面截图 / 真实鼠标点击**：Computer Use 对 DeepSeek Harness 的访问授权等待超时被拒；Web GUI 地址无 token 返回 401。故只完成了 Slot 级与组件结构级验证，未能亲眼确认渲染后的像素、主题切换与点击新标签页行为。链接本身已确认可达，`target=_blank` 行为与现有插件相同。
 - 未提供真实运行截图（screenshots），市场卡片图标已备 180px PNG；收录条目中 icon 为可选项。
 
@@ -48,8 +49,8 @@ LICENSE   locale/en.json   locale/zh.json   package.json   README.md
 - 插件目录：`D:\deepseek\AingDesk\hlup0\hlup-dsh-plugin\`
 - 入口代码：`client.js`（`window.__ModuleLoader__.load`）、`index.js`（空 Host）、`cordis.patch.yml`（插入 `hlup-systems` 行）
 - 市场投稿：`market\SUBMIT.md`、`market\hlupwancheng__dsh-hlup-systems.yml`
-- 分发 tarball：`dist\dsh-hlup-systems-0.1.0.tgz`
-  SHA-256 `C0068392EF256781112205D7FD9053B8EC8DCC092B1840B1ADF950860C248D08`
+- 分发 tarball：`dist\dsh-hlup-systems-0.1.1.tgz`
+  SHA-256 `BAC0A6FFF42ADDEB24C7FDF75D51FB6AE48341B4B438247E45D2258636C4D6FC`
 
 ## UI/UX 复核
 
@@ -66,7 +67,7 @@ LICENSE   locale/en.json   locale/zh.json   package.json   README.md
 
 ## 名称与图标修订（用户反馈）
 
-按后续要求做了两处改动，包名仍是 `dsh-hlup-systems@0.1.0`（尚未公开发布，直接覆盖同一版本）：
+按后续要求做了两处改动（首次发布前完成，包名仍为 `dsh-hlup-systems`）：
 
 - **图标**：使用用户提供的 180×180 PNG（SHA-256 `aa03144a…f830`，橙点 + 黑色拱形，米色底）。它现在是 `icon.png` / `assets/icon-180.png`，并内嵌进 `client.js` 的 `BRAND_ICON` data URL，供侧栏入口和页面头部共同使用；旧的 H 字 `icon.svg` 已删除，`package.json` 的 `icon` 与 `./icon` export 已改指 `./icon.png`。
 - **名称**：`meta.title`（插件页）、侧栏入口、页面大标题与页脚统一改为「**海量优品云仓系统**」；英文界面为「HLUP Cloud Warehouse system / Hailiang Youpin Cloud Warehouse / HLUP Cloud Warehouse」。README、投稿条目与关键词同步更新；并补了 `supplier` 关键词。
@@ -81,11 +82,10 @@ LICENSE   locale/en.json   locale/zh.json   package.json   README.md
 - 2026-12-28 17:45 查询 `https://api.github.com/repos/hlupwancheng/dsh-hlup-systems` 仍为 **404**。随后 17:59（北京时间）已创建公开仓库。**18:17 已通过 GitHub API 推送全部 14 个文件**：首个 commit `684ce3b40419...`（Contents API 初始化 README），第二个 commit `ee2cac27a742...`（全部插件文件）；默认分支 `main`；topics 为 `dsh-plugin`、`deepseek-harness`、`dsh`、`hlup`。已验证根目录包含 `package.json`、`client.js`、`icon.png`、`assets/icon-180.png`、`locale/zh.json`；`assets/icon-180.png` 与本地逐字节一致，raw URL 返回 200。
 - 填好 repository 后已重新运行结构检查、重新 `pnpm pack`；新 tarball SHA-256 见上方「文件入口」。
 
-## 下一步（需要你方账号）
+## 剩余步骤
 
-1. 建公开 GitHub 仓库 `dsh-hlup-systems`，把 `hlup-dsh-plugin/` 里的文件作为仓库根推到 main，加 `dsh-plugin` topic。
-2. 给 package.json 加 `repository` 指回仓库 → `npm publish --access public`（包名 `dsh-hlup-systems` 在 2026-12-28 未被占用）。
-3. 仓库满 1 天后，向 awesome-dsh-plugin 提 `data/plugins/hlupwancheng__dsh-hlup-systems.yml`。
-4. 合并后，在 DSH 的「插件 → 发现」搜索「海量优品云仓系统」即可一键安装。
+1. 等仓库创建满 24 小时（最早 2026-12-29 17:59）。
+2. Fork awesome-dsh-plugin，新增 `data/plugins/hlupwancheng__dsh-hlup-systems.yml`（内容与本地 `market/` 里的同名文件一致）。
+3. 开 PR 等 CI 与维护者审核；合并后 dshmarket 与官方 Discover 会读取，届时在 DSH「插件 → 发现」搜「海量优品云仓系统」安装。
 
 详细命令和条目见 `market/SUBMIT.md`。

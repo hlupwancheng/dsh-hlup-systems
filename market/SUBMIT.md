@@ -1,6 +1,6 @@
 # 提交 dsh-hlup-systems 到 DSH 插件市场
 
-截至 2026-12-28 18:17：**插件包已完成，并在本机 DSH 0.3.0-rc.5 上安装验证；代码已推送到 GitHub 公开仓库（`hlupwancheng/dsh-hlup-systems`，topics 已加）；尚未发布到 npm，也尚未提交收录 PR**。下面第 1 步已完成；从第 2 步 npm 发布继续。
+截至 2026-12-28 晚：**GitHub 仓库已推送（topics 已加）、npm `0.1.1` 已发布。仅剩第 3 节：向 awesome-dsh-plugin 提收录 PR；仓库创建满 1 天后（最早 2026-12-29 17:59）才能提交**。第 1–2 节留作流程存档。
 
 ## 目录怎么用
 
@@ -9,7 +9,7 @@
 - `market/hlupwancheng__dsh-hlup-systems.yml` 是按你的 GitHub 用户名 **hlupwancheng** 填好的收录条目，可直接放进 awesome-dsh-plugin 的 `data/plugins/`。
 - `market/` 不参与插件运行；`assets/icon-180.png` 是给市场卡片用的 180px PNG（也在 npm 包内）。
 
-## 1. 建 GitHub 公开仓库
+## 1. 建 GitHub 公开仓库（已完成）
 
 在 GitHub 新建 `dsh-hlup-systems` 仓库，把 `hlup-dsh-plugin/` 里的文件推到仓库根：
 
@@ -27,7 +27,7 @@ git push -u origin main
 
 > 收录 CI 要求仓库创建满 1 天。刚创建时可以先把 npm 包发好，第二天再开 PR。
 
-## 2. 发布 npm 包（进入 Discover 索引、支持一键安装的必要条件）
+## 2. 发布 npm 包（已完成；进入 Discover 索引、支持一键安装的必要条件）
 
 `package.json` 里已经按 `hlupwancheng` 填好指回仓库的 `repository` 与 `bugs`（这是市场把 npm 包和仓库关联的唯一依据；以后改名仓库要同步改这里）：
 
@@ -47,8 +47,8 @@ npm view dsh-hlup-systems dist.tarball
 ```
 
 - 包名 `dsh-hlup-systems` 在 2026-12-28 查询 registry 时为未占用（404）；发布前请再确认一次。
-- 确认 `dist-tags.latest` 是 `0.1.0` 且 `dist.tarball` 可下载后再去提 PR（新包刚发布时 registry 偶尔会短暂返回 Not found）。
-- DSH 的 pnpm 默认会等新版本发布满约 24 小时才装 `latest`；自己马上试可写精确版本：`dsh plugin --profile desktop add dsh-hlup-systems@0.1.0`。
+- 确认 `dist-tags.latest` 是 `0.1.1` 且 `dist.tarball` 可下载后再去提 PR（新包刚发布时 registry 偶尔会短暂返回 Not found）。
+- DSH 的 pnpm 默认会等新版本发布满约 24 小时才装 `latest`；自己马上试可写精确版本：`dsh plugin --profile desktop add dsh-hlup-systems@0.1.1`。
 - **必须发 npm**：按 awesome-dsh-plugin 的官方说明，Discover 索引覆盖的是 npm 已发布且版本已知的插件；只有 GitHub 仓库的条目仍可用旁边的安装命令装，但不会进入「插件 → 发现」的搜索与一键安装。收录清单本身不依赖 npm，但你要的 Discover 入口与 dshmarket 一键安装需要它。
 - `repository` 字段必须指回收录条目里的 GitHub 仓库，否则 npm 包不会被关联。
 

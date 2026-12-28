@@ -15,7 +15,7 @@
 
 - **当前环境（开发验证版）**：已以本地目录链接方式装在当前 DSH profile 中，安装结果为 `applied`。
 - **本地目录（其他机器）**：在「插件 → 添加插件」选择本目录。
-- **公开市场上架后**：在 DSH 的「插件 → 发现」搜索 **海量优品云仓系统**，或搜索包名 `dsh-hlup-systems`，点击安装；也可以 `dsh plugin --profile desktop add dsh-hlup-systems`。截至 2026-12-28，npm 发布与 awesome-dsh-plugin 收录 PR 尚未完成（需要 npm / GitHub 登录），步骤见 `market/SUBMIT.md`。
+- **npm 已发布 `0.1.1`**：<https://www.npmjs.com/package/dsh-hlup-systems>；可 `dsh plugin --profile desktop add dsh-hlup-systems@0.1.1`，或在 DSH 的「插件 → 添加插件」输入 `dsh-hlup-systems`。**插件市场的「发现」收录 PR 尚未提交**：仓库创建满 24 小时后（最早 2026-12-29 17:59）才能提，步骤见 `market/SUBMIT.md`。
 
 要求：DSH `^0.3.0-rc.5`（在 0.3.0-rc.5 上安装成功并验证了 Slot 注册）。没有运行时依赖，也没有安装脚本。
 

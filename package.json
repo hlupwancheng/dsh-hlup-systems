@@ -1,6 +1,6 @@
 {
   "name": "dsh-hlup-systems",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Adds a Hailiang Youpin Cloud Warehouse system entry to the DSH sidebar that opens the Shared Warehouse system and the Merchant Center (supplier portal) in new tabs.",
   "license": "MIT",
   "author": "海量优品 (HLUP)",
