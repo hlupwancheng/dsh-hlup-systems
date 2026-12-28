@@ -1,11 +1,11 @@
 # 提交 dsh-hlup-systems 到 DSH 插件市场
 
-截至 2026-12-28：**插件包已完成，并在本机 DSH 0.3.0-rc.5 上安装验证；尚未发布到 npm / GitHub，也尚未提交收录 PR** —— 本次会话中没有 npm、GitHub 的登录凭据。以下步骤在有对应账号的机器上完成即可，约 10 分钟。
+截至 2026-12-28 18:17：**插件包已完成，并在本机 DSH 0.3.0-rc.5 上安装验证；代码已推送到 GitHub 公开仓库（`hlupwancheng/dsh-hlup-systems`，topics 已加）；尚未发布到 npm，也尚未提交收录 PR**。下面第 1 步已完成；从第 2 步 npm 发布继续。
 
 ## 目录怎么用
 
 - `hlup-dsh-plugin/` 本身就是一个完整的插件包，把它作为 GitHub 仓库的**根目录**（`package.json`、`cordis.patch.yml`、`client.js` 都在根）。
-- 仓库地址：`https://github.com/hlupwancheng/dsh-hlup-systems`（2026-12-28 17:59 已创建为 public，但还没推送代码）。
+- 仓库地址：`https://github.com/hlupwancheng/dsh-hlup-systems`（2026-12-28 17:59 创建为 public；18:17 已推送代码并加好 topics）。
 - `market/hlupwancheng__dsh-hlup-systems.yml` 是按你的 GitHub 用户名 **hlupwancheng** 填好的收录条目，可直接放进 awesome-dsh-plugin 的 `data/plugins/`。
 - `market/` 不参与插件运行；`assets/icon-180.png` 是给市场卡片用的 180px PNG（也在 npm 包内）。
 

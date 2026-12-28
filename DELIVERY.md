@@ -30,7 +30,7 @@
 
 **尚未完成 / 未验证**
 
-- **未真正上架公开插件市场**：本会话没有 npm 与 GitHub 的登录凭据。已按 GitHub 用户名 `hlupwancheng` 填好 `market/SUBMIT.md` 与 `market/hlupwancheng__dsh-hlup-systems.yml`；需要你方用 npm 账号发布，并在 awesome-dsh-plugin 提收录 PR（该清单被 dshmarket 的「发现」与官方 Discover 读取）。
+- **未真正上架公开插件市场**：代码已于 2026-12-28 18:17 推送到公开 GitHub 仓库 `hlupwancheng/dsh-hlup-systems`（commit `ee2cac27...`，topics 已加），但**尚未发布到 npm，也尚未向 awesome-dsh-plugin 提交收录 PR**。收录条目已按 `hlupwancheng` 填好在 `market/hlupwancheng__dsh-hlup-systems.yml`；下一步是用 npm 账号 `npm publish`，并在 awesome-dsh-plugin 提 PR（该清单被 dshmarket 的「发现」与官方 Discover 读取）。
 - **未做真实界面截图 / 真实鼠标点击**：Computer Use 对 DeepSeek Harness 的访问授权等待超时被拒；Web GUI 地址无 token 返回 401。故只完成了 Slot 级与组件结构级验证，未能亲眼确认渲染后的像素、主题切换与点击新标签页行为。链接本身已确认可达，`target=_blank` 行为与现有插件相同。
 - 未提供真实运行截图（screenshots），市场卡片图标已备 180px PNG；收录条目中 icon 为可选项。
 
@@ -78,7 +78,7 @@ LICENSE   locale/en.json   locale/zh.json   package.json   README.md
 - GitHub 用户名：`hlupwancheng`（GitHub API 查询存在）。
 - 已把 `package.json` 的 `repository` 填为 `git+https://github.com/hlupwancheng/dsh-hlup-systems.git`，`bugs.url` 也指向该仓库的 issues；`homepage` 仍是 `https://www.hlup.cn/`。
 - 收录条目已填好：`market/hlupwancheng__dsh-hlup-systems.yml`（原 `entry.template.yml` 已改名并替换占位符）；`market/SUBMIT.md` 中的命令也已替换为 `hlupwancheng`。
-- 2026-12-28 17:45 查询 `https://api.github.com/repos/hlupwancheng/dsh-hlup-systems` 仍为 **404**。随后 17:59（北京时间）已创建：公开仓库 `main` 分支、`size: 0`、`topics: []` —— **还没有推送代码，也还没有 topic**。
+- 2026-12-28 17:45 查询 `https://api.github.com/repos/hlupwancheng/dsh-hlup-systems` 仍为 **404**。随后 17:59（北京时间）已创建公开仓库。**18:17 已通过 GitHub API 推送全部 14 个文件**：首个 commit `684ce3b40419...`（Contents API 初始化 README），第二个 commit `ee2cac27a742...`（全部插件文件）；默认分支 `main`；topics 为 `dsh-plugin`、`deepseek-harness`、`dsh`、`hlup`。已验证根目录包含 `package.json`、`client.js`、`icon.png`、`assets/icon-180.png`、`locale/zh.json`；`assets/icon-180.png` 与本地逐字节一致，raw URL 返回 200。
 - 填好 repository 后已重新运行结构检查、重新 `pnpm pack`；新 tarball SHA-256 见上方「文件入口」。
 
 ## 下一步（需要你方账号）
