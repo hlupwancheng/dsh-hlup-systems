@@ -1,0 +1,59 @@
+{
+  "name": "dsh-hlup-systems",
+  "version": "0.1.0",
+  "description": "Adds a Hailiang Youpin Cloud Warehouse system entry to the DSH sidebar that opens the Shared Warehouse system and the Merchant Center (supplier portal) in new tabs.",
+  "license": "MIT",
+  "author": "海量优品 (HLUP)",
+  "homepage": "https://www.hlup.cn/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hlupwancheng/dsh-hlup-systems.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hlupwancheng/dsh-hlup-systems/issues"
+  },
+  "icon": "./icon.png",
+  "type": "module",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "hlup",
+    "shared-warehouse",
+    "merchant",
+    "supplier"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.png",
+    "assets/icon-180.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

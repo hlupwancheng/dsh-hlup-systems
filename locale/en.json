@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "HLUP Cloud Warehouse system",
+    "description": "Adds a Hailiang Youpin Cloud Warehouse system entry to the left sidebar with one-click links to the Shared Warehouse system (sw.hlup.cn) and the Merchant Center, the supplier portal (mer.hlup.cn). Each system opens its official website in a new tab; sign-in and business operations stay on that site. The plugin only provides the links and does not read accounts, business data, or conversations."
+  }
+}
