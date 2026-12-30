@@ -15,7 +15,7 @@
 
 - **当前环境（开发验证版）**：已以本地目录链接方式装在当前 DSH profile 中，安装结果为 `applied`。
 - **本地目录（其他机器）**：在「插件 → 添加插件」选择本目录。
-- **npm 已发布 `0.1.2`（适配 DSH 桌面版 0.4.0-rc.1）**：<https://www.npmjs.com/package/dsh-hlup-systems>；可 `dsh plugin --profile desktop add dsh-hlup-systems@0.1.2`，或在 DSH 的「插件 → 添加插件」输入 `dsh-hlup-systems`。插件市场收录已完成：[awesome-dsh-plugin#27572](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27572) 已于 2026-12-29 合并，`awesome-dsh-plugin.com/plugins.json` 已包含 `dsh-hlup-systems`（category: ui）。
+- **npm 已发布 `0.1.3`（适配 DSH 桌面版 0.4.0-rc.1；双点 h 图标）**：<https://www.npmjs.com/package/dsh-hlup-systems>；可 `dsh plugin --profile desktop add dsh-hlup-systems@0.1.3`，或在 DSH 的「插件 → 添加插件」输入 `dsh-hlup-systems`。插件市场收录已完成：[awesome-dsh-plugin#27572](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27572) 已于 2026-12-29 合并，`awesome-dsh-plugin.com/plugins.json` 已包含 `dsh-hlup-systems`（category: ui）。
 
 要求：DSH `^0.4.0-rc.1`（在 0.4.0-rc.1 上重新加载并验证了 Slot 注册）。没有运行时依赖，也没有安装脚本。
 
@@ -56,6 +56,7 @@
 
 ## 版本记录
 
+- **0.1.3**（2026-12-30）：图标换成 Helup「双点 h」标志（左侧黑色竖柱 + 右上橘红圆点，暖米底 180×180）；同步更新 `icon.png`、`assets/icon-180.png` 与 `client.js` 内嵌的 `BRAND_ICON`。功能不变。
 - **0.1.2**（2026-12-30）：适配 DSH 桌面版 0.4.0-rc.1；`engines.dsh` 由 `^0.3.0-rc.5` 更新为 `^0.4.0-rc.1`。对照 0.4 升级指南确认本插件使用的侧栏 / 主面板槽位、locale 服务与主题令牌没有变化；`client.js` 代码未改。
 - **0.1.1**：更新 npm 页面 README 状态。
 - **0.1.0**：首个发布版本。

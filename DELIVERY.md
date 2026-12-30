@@ -4,7 +4,7 @@
 
 ## 结果
 
-已把「共享仓管理系统」与「商家中心」做成一个 ModelGo 风格的 DSH 插件包 **`dsh-hlup-systems@0.1.2`**，并已安装到当前 DSH：
+已把「共享仓管理系统」与「商家中心」做成一个 ModelGo 风格的 DSH 插件包 **`dsh-hlup-systems@0.1.3`**，并已安装到当前 DSH：
 
 - 左侧栏全局面板新增 **海量优品云仓系统**（英文界面 **HLUP Cloud Warehouse**）入口（`sidebar.panellist`，order 32，active）。
 - 点开是主区域页面（`main` key `hlup-systems`，active）：两张系统卡片，整张卡片与 CTA 都是外链。
@@ -25,8 +25,8 @@
 | 官网可达 | 2026-12-28 探测：sw.hlup.cn 返回 200「共享仓管理系统」；mer.hlup.cn 返回 200「商家中心 · 共享仓」 |
 | 结构 / 可访问性 | mock React 渲染 22 项断言通过：2 个链接 href 正确、target/rel 正确、两个链接各有本地化 aria-label、中英词典 27 键一致且全部被用、无缺失翻译、5 个 SVG 图标 + 1 个品牌 PNG、页头标题为「海量优品云仓系统」 |
 | 样式合规 | 没有 hex 颜色、没有 `url()`；CSS 变量仅 `--dsw-alias-*`、本地 `--dhl-*` 与 `--dsh-frame-top-clearance` |
-| 包 | `pnpm pack` 成功，tarball：`dist/dsh-hlup-systems-0.1.2.tgz`，含 10 个运行时文件（见下） |
-| npm 发布 | 2026-12-30 已发布 `0.1.2`（适配 DSH 0.4.0-rc.1）；此前发布 `0.1.0`、`0.1.1` 供 DSH 0.3.0-rc.5；registry `dist-tags.latest` = `0.1.2` |
+| 包 | `pnpm pack` 成功，tarball：`dist/dsh-hlup-systems-0.1.3.tgz`，含 10 个运行时文件（见下） |
+| npm 发布 | 2026-12-30 已发布 `0.1.3`（双点 h 图标）；此前 `0.1.2` 适配 DSH 0.4.0-rc.1，`0.1.0`、`0.1.1` 供 DSH 0.3.0-rc.5；registry `dist-tags.latest` = `0.1.3` |
 | 语法 | `node --check client.js` / `index.js` 通过；package.json / locale JSON / icon.png 校验通过 |
 
 **尚未完成 / 未验证**
@@ -49,8 +49,8 @@ LICENSE   locale/en.json   locale/zh.json   package.json   README.md
 - 插件目录：`D:\deepseek\AingDesk\hlup0\hlup-dsh-plugin\`
 - 入口代码：`client.js`（`window.__ModuleLoader__.load`）、`index.js`（空 Host）、`cordis.patch.yml`（插入 `hlup-systems` 行）
 - 市场投稿：`market\SUBMIT.md`、`market\hlupwancheng__dsh-hlup-systems.yml`
-- 分发 tarball：`dist\dsh-hlup-systems-0.1.2.tgz`
-  SHA-256 `90246E221DF42CD719F21E1559019550A8F57462FB19B32FB0335302A4AEB61E`
+- 分发 tarball：`dist\dsh-hlup-systems-0.1.3.tgz`
+  SHA-256 `FC17E4C8BFCFFB9D524B62E87639311AB7E2DC8F1EBD32B97D6A877FEFE06033`
 
 ## UI/UX 复核
 
@@ -69,7 +69,7 @@ LICENSE   locale/en.json   locale/zh.json   package.json   README.md
 
 按后续要求做了两处改动（首次发布前完成，包名仍为 `dsh-hlup-systems`）：
 
-- **图标**：使用用户提供的 180×180 PNG（SHA-256 `aa03144a…f830`，橙点 + 黑色拱形，米色底）。它现在是 `icon.png` / `assets/icon-180.png`，并内嵌进 `client.js` 的 `BRAND_ICON` data URL，供侧栏入口和页面头部共同使用；旧的 H 字 `icon.svg` 已删除，`package.json` 的 `icon` 与 `./icon` export 已改指 `./icon.png`。
+- **图标**：2026-12-28 起初使用用户提供的 180×180 PNG（SHA-256 `aa03144a…f830`）；2026-12-30 按最新反馈换成 Helup「双点 h」标志（`apple-touch-icon.png`，SHA-256 `ce74cdae…34fe`；详见下方「图标更换：双点 h」）。`icon.png` / `assets/icon-180.png` 与 `client.js` 内嵌的 `BRAND_ICON` data URL 使用同一张图。
 - **名称**：`meta.title`（插件页）、侧栏入口、页面大标题与页脚统一改为「**海量优品云仓系统**」；英文界面为「HLUP Cloud Warehouse system / Hailiang Youpin Cloud Warehouse / HLUP Cloud Warehouse」。README、投稿条目与关键词同步更新；并补了 `supplier` 关键词。
 
 修订后重新运行：`node --check` 通过，22 项结构断言全过（含页头 h1 为新名称、嵌入 PNG 与附件逐字节一致）、主题 token 检查通过、`pnpm pack` 通过。tarball 的新 SHA-256 见上方「文件入口」。
@@ -98,3 +98,11 @@ LICENSE   locale/en.json   locale/zh.json   package.json   README.md
 - 修改：`engines.dsh` → `^0.4.0-rc.1`；版本 → `0.1.2`；`client.js` 无代码改动。
 - 验证：`plugin_manager set_bundle dsh-hlup-systems enabled=true` 返回 `application: applied`（唯一的 warning 是无关的 dsh-fish-memory timer 等待）。重新合成后实时 `sidebar.panellist` occupants 含 `hlup-systems`（order 32，active），`main` occupants 含 `hlup-systems`（active）；`Config.listConfigs` 能查到 `include:hlup-systems` 行。`node --check`、22 项结构断言、主题 token 检查通过；`pnpm pack` 生成 `dist/dsh-hlup-systems-0.1.2.tgz`（10 个文件）。
 - 已发布 npm 0.1.2 并推 GitHub；收录 PR 状态见上。
+
+
+## 图标更换：双点 h（2026-12-30）
+
+- 用户反馈：「图标请更换为双点h的那个图标，之前在日报周报的会话中」。
+- 源文件来自日报周报会话的交付：`C:\Users\梁万成\Documents\deepseek-harness\default-workspace\deliverables\Helup_新标志_双点h\apple-touch-icon.png`（180×180，暖米底，左侧黑竖柱 + 右上橘红圆点）。同目录还有矢量母版 SVG 与 1024 / 4096 透明 PNG。
+- 已替换 `hlup-dsh-plugin/icon.png`、`hlup-dsh-plugin/assets/icon-180.png`（SHA-256 均为 `ce74cdaeaf37fc656a9e2ef9e92f96de326e2f13b65f5b5ac1b78d6714bd34fe`，与源图逐字节一致）；`client.js` 的 `BRAND_ICON` data URL 也换成同一张图，页头 + 侧栏图标一起更新。
+- 版本升到 `0.1.3`；`engines.dsh` 仍为 `^0.4.0-rc.1`；功能代码未变。市场目录的 `icon` URL 指向 `main/assets/icon-180.png`，推送 GitHub 后自动更新。
