@@ -1,6 +1,6 @@
 # 提交 dsh-hlup-systems 到 DSH 插件市场
 
-截至 2026-12-30：**GitHub 仓库已推送、npm `0.1.2` 已发布（适配 DSH 0.4.0-rc.1）；收录 PR [awesome-dsh-plugin#27572](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27572) 已提交，Submission gate 已通过，等待维护者合并**。第 1–2 节留作流程存档。
+截至 2026-12-30：**GitHub 仓库已推送、npm `0.1.2` 已发布（适配 DSH 0.4.0-rc.1）；收录 PR [awesome-dsh-plugin#27572](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27572) 已于 2026-12-29 合并，awesome-dsh-plugin 目录已收录 `dsh-hlup-systems`**。第 1–2 节留作流程存档。
 
 ## 目录怎么用
 

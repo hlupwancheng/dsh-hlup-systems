@@ -31,7 +31,7 @@
 
 **尚未完成 / 未验证**
 
-- **收录 PR 尚未合并**：awesome-dsh-plugin [#27572](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27572) 已提交，12-29 补一个空提交触发重跑后 `Submission gate` 通过、PR 为 `mergeable: clean`，仍等维护者审核合并。合并后 dsh-market 与官方 Discover 会自动读取。
+- **插件市场收录已完成**：awesome-dsh-plugin [#27572](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27572) 于 2026-12-29T16:31:20Z 合并（merged by fkysly）；上游 `data/plugins/hlupwancheng__dsh-hlup-systems.yml` 已存在，`awesome-dsh-plugin.com/plugins.json` 已包含 `dsh-hlup-systems`（category: ui；新增日期 2026-12-29）。
 - **未做真实界面截图 / 真实鼠标点击**：Computer Use 对 DeepSeek Harness 的访问授权等待超时被拒；Web GUI 地址无 token 返回 401。故只完成了 Slot 级与组件结构级验证，未能亲眼确认渲染后的像素、主题切换与点击新标签页行为。链接本身已确认可达，`target=_blank` 行为与现有插件相同。
 - 未提供真实运行截图（screenshots），市场卡片图标已备 180px PNG；收录条目中 icon 为可选项。
 
@@ -82,10 +82,10 @@ LICENSE   locale/en.json   locale/zh.json   package.json   README.md
 - 2026-12-28 17:45 查询 `https://api.github.com/repos/hlupwancheng/dsh-hlup-systems` 仍为 **404**。随后 17:59（北京时间）已创建公开仓库。**18:17 已通过 GitHub API 推送全部 14 个文件**：首个 commit `684ce3b40419...`（Contents API 初始化 README），第二个 commit `ee2cac27a742...`（全部插件文件）；默认分支 `main`；topics 为 `dsh-plugin`、`deepseek-harness`、`dsh`、`hlup`。已验证根目录包含 `package.json`、`client.js`、`icon.png`、`assets/icon-180.png`、`locale/zh.json`；`assets/icon-180.png` 与本地逐字节一致，raw URL 返回 200。
 - 填好 repository 后已重新运行结构检查、重新 `pnpm pack`；新 tarball SHA-256 见上方「文件入口」。
 
-## 剩余步骤
+## 后续可选
 
-1. 等 awesome-dsh-plugin 维护者审核合并收录 PR；合并后 dshmarket 与官方 Discover 会读取，届时在 DSH「插件 → 发现」搜「海量优品云仓系统」安装。
-2. 通过后如需长期自动发布，可开启 npm 2FA 后用 Trusted Publishing（GitHub OIDC）。
+1. 在 DSH「插件 → 发现」搜「海量优品云仓系统」或 `dsh-hlup-systems` 安装（dsh-market / 官方 Discover 按刷新节奏读取已合并的清单）。
+2. 如需长期自动发布，可开启 npm 2FA 后用 Trusted Publishing（GitHub OIDC）。
 
 详细命令和条目见 `market/SUBMIT.md`。
 

@@ -15,7 +15,7 @@
 
 - **当前环境（开发验证版）**：已以本地目录链接方式装在当前 DSH profile 中，安装结果为 `applied`。
 - **本地目录（其他机器）**：在「插件 → 添加插件」选择本目录。
-- **npm 已发布 `0.1.2`（适配 DSH 桌面版 0.4.0-rc.1）**：<https://www.npmjs.com/package/dsh-hlup-systems>；可 `dsh plugin --profile desktop add dsh-hlup-systems@0.1.2`，或在 DSH 的「插件 → 添加插件」输入 `dsh-hlup-systems`。插件市场的收录 PR 已提交：[awesome-dsh-plugin#27572](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27572)，等待维护者审核合并。
+- **npm 已发布 `0.1.2`（适配 DSH 桌面版 0.4.0-rc.1）**：<https://www.npmjs.com/package/dsh-hlup-systems>；可 `dsh plugin --profile desktop add dsh-hlup-systems@0.1.2`，或在 DSH 的「插件 → 添加插件」输入 `dsh-hlup-systems`。插件市场收录已完成：[awesome-dsh-plugin#27572](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27572) 已于 2026-12-29 合并，`awesome-dsh-plugin.com/plugins.json` 已包含 `dsh-hlup-systems`（category: ui）。
 
 要求：DSH `^0.4.0-rc.1`（在 0.4.0-rc.1 上重新加载并验证了 Slot 注册）。没有运行时依赖，也没有安装脚本。
 
