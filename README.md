@@ -15,9 +15,9 @@
 
 - **当前环境（开发验证版）**：已以本地目录链接方式装在当前 DSH profile 中，安装结果为 `applied`。
 - **本地目录（其他机器）**：在「插件 → 添加插件」选择本目录。
-- **npm 已发布 `0.1.1`**：<https://www.npmjs.com/package/dsh-hlup-systems>；可 `dsh plugin --profile desktop add dsh-hlup-systems@0.1.1`，或在 DSH 的「插件 → 添加插件」输入 `dsh-hlup-systems`。**插件市场的「发现」收录 PR 尚未提交**：仓库创建满 24 小时后（最早 2026-12-29 17:59）才能提，步骤见 `market/SUBMIT.md`。
+- **npm 已发布 `0.1.2`（适配 DSH 桌面版 0.4.0-rc.1）**：<https://www.npmjs.com/package/dsh-hlup-systems>；可 `dsh plugin --profile desktop add dsh-hlup-systems@0.1.2`，或在 DSH 的「插件 → 添加插件」输入 `dsh-hlup-systems`。插件市场的收录 PR 已提交：[awesome-dsh-plugin#27572](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27572)，等待维护者审核合并。
 
-要求：DSH `^0.3.0-rc.5`（在 0.3.0-rc.5 上安装成功并验证了 Slot 注册）。没有运行时依赖，也没有安装脚本。
+要求：DSH `^0.4.0-rc.1`（在 0.4.0-rc.1 上重新加载并验证了 Slot 注册）。没有运行时依赖，也没有安装脚本。
 
 ## 使用
 
@@ -35,7 +35,7 @@
 
 ## 兼容性与文件
 
-- 宿主：DSH `^0.3.0-rc.5`（`engines.dsh`）。
+- 宿主：DSH `^0.4.0-rc.1`（`engines.dsh`；已在 0.4.0-rc.1 上重新加载验证）。
 - 入口：`sidebar.panellist` 的 `hlup-systems` 项，对应 `main` 的 `hlup-systems` 面板。
 - `index.js` 是空的 Host 入口；`client.js` 通过 `window.__ModuleLoader__.load` 注册，无构建步骤。
 - `icon.png` 是插件管理器 / 市场卡片图标（180×180，用户提供的品牌标识）；`assets/icon-180.png` 是同一张图。侧栏内图标与页面头部使用同一张图（`client.js` 内嵌 data URL，离线也能显示）。
@@ -53,6 +53,12 @@
 - [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 是它读取的收录清单（也用做官方 Discover 索引）。
 
 要出现在市场「发现」里并可一键安装，需要：把这个插件推到公开 GitHub 仓库（满 1 天、带 `dsh-plugin` topic）、**发布 npm 包**（`repository` 指回该仓库），再向 awesome-dsh-plugin 提交一条 `data/plugins/hlupwancheng__dsh-hlup-systems.yml`。按官方收录说明，Discover 索引只覆盖 npm 已发布且版本已知的插件；只有 GitHub 仓库的条目要用旁边的安装命令。本地 `market/` 目录已按你的 GitHub 用户名 `hlupwancheng` 备好收录条目与步骤，见 `market/SUBMIT.md`。
+
+## 版本记录
+
+- **0.1.2**（2026-12-30）：适配 DSH 桌面版 0.4.0-rc.1；`engines.dsh` 由 `^0.3.0-rc.5` 更新为 `^0.4.0-rc.1`。对照 0.4 升级指南确认本插件使用的侧栏 / 主面板槽位、locale 服务与主题令牌没有变化；`client.js` 代码未改。
+- **0.1.1**：更新 npm 页面 README 状态。
+- **0.1.0**：首个发布版本。
 
 ## License
 

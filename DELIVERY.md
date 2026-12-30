@@ -1,10 +1,10 @@
 ﻿# 交付说明 · 海量优品云仓系统 DSH 入口插件
 
-日期：2026-12-28　·　目标 DSH：`0.3.0-rc.5`（desktop profile）
+日期：2026-12-30（初版 2026-12-28）　·　目标 DSH：`0.4.0-rc.1`（desktop profile；初版为 `0.3.0-rc.5`）
 
 ## 结果
 
-已把「共享仓管理系统」与「商家中心」做成一个 ModelGo 风格的 DSH 插件包 **`dsh-hlup-systems@0.1.1`**，并已安装到当前 DSH：
+已把「共享仓管理系统」与「商家中心」做成一个 ModelGo 风格的 DSH 插件包 **`dsh-hlup-systems@0.1.2`**，并已安装到当前 DSH：
 
 - 左侧栏全局面板新增 **海量优品云仓系统**（英文界面 **HLUP Cloud Warehouse**）入口（`sidebar.panellist`，order 32，active）。
 - 点开是主区域页面（`main` key `hlup-systems`，active）：两张系统卡片，整张卡片与 CTA 都是外链。
@@ -25,13 +25,13 @@
 | 官网可达 | 2026-12-28 探测：sw.hlup.cn 返回 200「共享仓管理系统」；mer.hlup.cn 返回 200「商家中心 · 共享仓」 |
 | 结构 / 可访问性 | mock React 渲染 22 项断言通过：2 个链接 href 正确、target/rel 正确、两个链接各有本地化 aria-label、中英词典 27 键一致且全部被用、无缺失翻译、5 个 SVG 图标 + 1 个品牌 PNG、页头标题为「海量优品云仓系统」 |
 | 样式合规 | 没有 hex 颜色、没有 `url()`；CSS 变量仅 `--dsw-alias-*`、本地 `--dhl-*` 与 `--dsh-frame-top-clearance` |
-| 包 | `pnpm pack` 成功，tarball：`dist/dsh-hlup-systems-0.1.1.tgz`，含 10 个运行时文件（见下） |
-| npm 发布 | 2026-12-28 已发布 `0.1.0`（随后发 `0.1.1` 更新 README 状态）；registry `dist-tags.latest` = `0.1.1`，tarball HTTP 200，sha1/sha512 与 registry 一致 |
+| 包 | `pnpm pack` 成功，tarball：`dist/dsh-hlup-systems-0.1.2.tgz`，含 10 个运行时文件（见下） |
+| npm 发布 | 2026-12-30 已发布 `0.1.2`（适配 DSH 0.4.0-rc.1）；此前发布 `0.1.0`、`0.1.1` 供 DSH 0.3.0-rc.5；registry `dist-tags.latest` = `0.1.2` |
 | 语法 | `node --check client.js` / `index.js` 通过；package.json / locale JSON / icon.png 校验通过 |
 
 **尚未完成 / 未验证**
 
-- **插件市场的「发现」收录 PR 尚未提交**：代码已推到公开 GitHub 仓库 `hlupwancheng/dsh-hlup-systems`（topics 已加），npm `dsh-hlup-systems@0.1.1` 已发布（0.1.0 也已发布，0.1.1 只是把 README 状态更新到 npm 页面）。awesome-dsh-plugin 的收录 PR 因仓库创建未满 1 天，最早 2026-12-29 17:59 后可提；收录条目在 `market/hlupwancheng__dsh-hlup-systems.yml`。
+- **收录 PR 尚未合并**：awesome-dsh-plugin [#27572](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27572) 已提交，12-29 补一个空提交触发重跑后 `Submission gate` 通过、PR 为 `mergeable: clean`，仍等维护者审核合并。合并后 dsh-market 与官方 Discover 会自动读取。
 - **未做真实界面截图 / 真实鼠标点击**：Computer Use 对 DeepSeek Harness 的访问授权等待超时被拒；Web GUI 地址无 token 返回 401。故只完成了 Slot 级与组件结构级验证，未能亲眼确认渲染后的像素、主题切换与点击新标签页行为。链接本身已确认可达，`target=_blank` 行为与现有插件相同。
 - 未提供真实运行截图（screenshots），市场卡片图标已备 180px PNG；收录条目中 icon 为可选项。
 
@@ -49,8 +49,8 @@ LICENSE   locale/en.json   locale/zh.json   package.json   README.md
 - 插件目录：`D:\deepseek\AingDesk\hlup0\hlup-dsh-plugin\`
 - 入口代码：`client.js`（`window.__ModuleLoader__.load`）、`index.js`（空 Host）、`cordis.patch.yml`（插入 `hlup-systems` 行）
 - 市场投稿：`market\SUBMIT.md`、`market\hlupwancheng__dsh-hlup-systems.yml`
-- 分发 tarball：`dist\dsh-hlup-systems-0.1.1.tgz`
-  SHA-256 `BAC0A6FFF42ADDEB24C7FDF75D51FB6AE48341B4B438247E45D2258636C4D6FC`
+- 分发 tarball：`dist\dsh-hlup-systems-0.1.2.tgz`
+  SHA-256 `90246E221DF42CD719F21E1559019550A8F57462FB19B32FB0335302A4AEB61E`
 
 ## UI/UX 复核
 
@@ -84,8 +84,17 @@ LICENSE   locale/en.json   locale/zh.json   package.json   README.md
 
 ## 剩余步骤
 
-1. 等仓库创建满 24 小时（最早 2026-12-29 17:59）。
-2. Fork awesome-dsh-plugin，新增 `data/plugins/hlupwancheng__dsh-hlup-systems.yml`（内容与本地 `market/` 里的同名文件一致）。
-3. 开 PR 等 CI 与维护者审核；合并后 dshmarket 与官方 Discover 会读取，届时在 DSH「插件 → 发现」搜「海量优品云仓系统」安装。
+1. 等 awesome-dsh-plugin 维护者审核合并收录 PR；合并后 dshmarket 与官方 Discover 会读取，届时在 DSH「插件 → 发现」搜「海量优品云仓系统」安装。
+2. 通过后如需长期自动发布，可开启 npm 2FA 后用 Trusted Publishing（GitHub OIDC）。
 
 详细命令和条目见 `market/SUBMIT.md`。
+
+
+## DSH 0.4.0-rc.1 兼容升级（2026-12-30）
+
+- 用户反馈：「请尽快升级本插件符合dsh桌面版本的要求」。
+- 桌面版 DSH 已从 `0.3.0-rc.5` 升到 **`0.4.0-rc.1`**，旧 `engines.dsh: ^0.3.0-rc.5` 拒绝了本插件；实时 `sidebar.panellist` 的 occupants 里已不见 `hlup-systems`（slot 本身仍在）。
+- 对照升级指南：起始 0.3.0-rc.5，目标 0.4.0-rc.1；读了 v0.4.0-alpha.1 / alpha.2 / alpha.3 的相关条目（包括 `workspace-client-environments`、`new-file-preview-removal`、`transcript-width-variables`、`client-commands`、`input-trigger` 等）。本插件只使用 `sidebar.panellist`、`main`、`ctx.slots.inject/register`、`ctx.locale`、`ctx.effect` 与 `--dsw-alias-*` 主题令牌，这些都没变（实时 `Theme.listTokens` 返回与旧版同样的 14 个 token；`sidebar.panellist` 注册结构仍是 id/order/label + owner props size/active）。
+- 修改：`engines.dsh` → `^0.4.0-rc.1`；版本 → `0.1.2`；`client.js` 无代码改动。
+- 验证：`plugin_manager set_bundle dsh-hlup-systems enabled=true` 返回 `application: applied`（唯一的 warning 是无关的 dsh-fish-memory timer 等待）。重新合成后实时 `sidebar.panellist` occupants 含 `hlup-systems`（order 32，active），`main` occupants 含 `hlup-systems`（active）；`Config.listConfigs` 能查到 `include:hlup-systems` 行。`node --check`、22 项结构断言、主题 token 检查通过；`pnpm pack` 生成 `dist/dsh-hlup-systems-0.1.2.tgz`（10 个文件）。
+- 已发布 npm 0.1.2 并推 GitHub；收录 PR 状态见上。
